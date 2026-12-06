@@ -1,7 +1,7 @@
 {
-  "name": "github-copilot-cli-cost",
+  "name": "@amvijay/github-copilot-cli-cost",
   "version": "0.1.0",
-  "private": true,
+  "private": false,
   "license": "Apache-2.0",
   "description": "Show GitHub Copilot CLI prompt and session usage in a custom footer",
   "type": "module",

@@ -46,7 +46,7 @@ executable using an isolated global prefix and Copilot home.
 
 ## Package and install on another machine
 
-The package is **private and unpublished**. On a development machine, run:
+To create a package tarball on a development machine, run:
 
 ```text
 npm ci
@@ -74,9 +74,12 @@ In the restarted session, run `/env` to check loaded hooks and submit a
 prompt. The custom footer should show `Current` while work is running and
 `Last` after completion. Compare the session AIC with `/usage`.
 
-The package has not been published, and `private: true` prevents publication.
-Publishing requires choosing an approved package name and registry, reviewing
-the package, and deliberately changing that setting.
+After the package is published to npm, it can also be installed by name:
+
+```text
+npm install -g @amvijay/github-copilot-cli-cost
+github-copilot-cli-cost install
+```
 
 The installer records the absolute Node.js executable and program paths. Keep
 both in place; if either moves, uninstall and reinstall. It uses `COPILOT_HOME`
@@ -130,7 +133,7 @@ the npm package:
 
 ```text
 github-copilot-cli-cost uninstall
-npm uninstall -g github-copilot-cli-cost
+npm uninstall -g @amvijay/github-copilot-cli-cost
 ```
 
 Restart the CLI. Uninstall removes the tool's hook and restores the affected
