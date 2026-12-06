@@ -1,0 +1,28 @@
+{
+  "name": "github-copilot-cli-cost",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Show GitHub Copilot CLI prompt and session usage in a custom footer",
+  "type": "module",
+  "bin": {
+    "github-copilot-cli-cost": "./github-copilot-cli-cost.mjs"
+  },
+  "files": [
+    "github-copilot-cli-cost.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test",
+    "test:package": "npm run build && node --test package.test.mjs",
+    "check": "tsc --noEmit && node --check github-copilot-cli-cost.test.mjs && node --check package.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
