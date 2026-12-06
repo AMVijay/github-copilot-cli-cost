@@ -2,6 +2,8 @@
 
 An unofficial tool for GitHub Copilot CLI.
 
+Licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
 Shows the current or last prompt's reported AI credits, USD usage value, and
 model(s), plus the session total, in the Copilot CLI footer.
 
