@@ -7,29 +7,29 @@ Licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-
 Shows the current or last prompt's reported AI credits, USD usage value, and
 model(s), plus the session total, in the Copilot CLI footer.
 
-**Status:** Experimental; verified on Windows with Copilot CLI 1.0.119 and
-1.0.120. The Node.js code
-targets macOS and Linux too, but installation and CLI integration have not
-been verified on those platforms. It is not designed for the Copilot desktop
-app or IDE sessions.
+**Status:** Experimental. Hook execution and footer output have been checked
+on Windows with Copilot CLI 1.0.119 and 1.0.120 and Node.js 24. macOS, Linux,
+other Node.js versions, the Copilot desktop app, and IDE sessions have not
+been verified.
 
 ## Prerequisites
 
 - Copilot CLI with user hooks and `statusLine.command` support.
 - Node.js 22 or newer, available to the CLI process. Check `node --version`.
+  The declared minimum is Node.js 22; testing so far used Node.js 24.
 - npm for package installation. Check `npm --version`.
 - PowerShell on Windows; Bash on macOS and Linux for hook execution.
 - Permission to modify the user's Copilot settings and hooks.
 
-The installed program runs as JavaScript without npm packages or network
-access. Building the TypeScript source requires the development dependencies
-in `package-lock.json`. Copilot prompts used for verification may consume
-AI credits.
+The installed program has no third-party runtime dependencies and does not
+itself require network access. Building the TypeScript source requires the
+development dependencies in `package-lock.json`. Copilot prompts used for
+verification may consume AI credits.
 
 ## Development
 
-The source is `src\github-copilot-cli-cost.mts`; `github-copilot-cli-cost.mjs` is its compiled
-JavaScript output and is the file used by installed hooks and the footer.
+The source is `src\github-copilot-cli-cost.mts`; the compiled
+`github-copilot-cli-cost.mjs` is used by installed hooks and the footer.
 After changing the source, run:
 
 ```text
@@ -54,8 +54,8 @@ npm test
 npm pack
 ```
 
-`npm pack` builds and creates a `.tgz` containing only the compiled program,
-license, package metadata, and this README. Transfer the tarball through an approved
+`npm pack` builds and creates a `.tgz` containing the compiled program, license,
+package metadata, and this README. Transfer the tarball through an approved
 channel; do not copy another user's settings or session state.
 
 On the target machine, replace `<path-to-tarball>` with the transferred file:
@@ -72,7 +72,8 @@ install script. Ensure npm's global executable directory is on `PATH`.
 Restart Copilot CLI or run `/restart` in the CLI to load the configuration.
 In the restarted session, run `/env` to check loaded hooks and submit a
 prompt. The custom footer should show `Current` while work is running and
-`Last` after completion. Compare the session AIC with `/usage`.
+`Last` after the completion checkpoint is recorded. Compare the session AIC
+with `/usage`.
 
 After the package is published to npm, it can also be installed by name:
 
@@ -82,16 +83,18 @@ github-copilot-cli-cost install
 ```
 
 The installer records the absolute Node.js executable and program paths. Keep
-both in place; if either moves, uninstall and reinstall. It uses `COPILOT_HOME`
-when set, otherwise the user's `.copilot` directory. Run install with the same
-user and Copilot home as the CLI.
+both in place; if either needs to move, uninstall the configuration before
+moving it, then reinstall. It uses `COPILOT_HOME` when set, otherwise the
+user's `.copilot` directory. Run install with the same user and Copilot home
+as the CLI.
 
 Installation creates `hooks\prompt-cost.json` and
 `prompt-cost\installation.json` under Copilot home, and updates
 `settings.json` with the footer command and a three-second refresh interval.
-The installer refuses to overwrite an existing `prompt-cost.json` hook, an
-existing custom footer command, or disabled hooks; resolve those conflicts
-before installation. Existing custom footers are not composed automatically.
+The installer refuses to overwrite an existing `prompt-cost.json` hook or
+custom footer command, and refuses to install when all hooks are disabled.
+Resolve those conflicts before installation; existing custom footers are not
+composed automatically.
 
 ## Usage and limitations
 
@@ -101,18 +104,19 @@ Example:
 Last #1: 12.5 AIC / $0.125 | model | Session: 240 AIC / $2.400 USD usage
 ```
 
-GitHub-reported AIC already reflects model pricing. **USD usage = AIC × $0.01**;
-this is not necessarily an additional invoice charge because included credits
-may cover it. Legacy billing displays premium requests instead. A custom
-provider's GitHub cost may be unavailable.
+For GitHub AI-credit billing, reported AIC already reflects model pricing.
+**USD usage = AIC × $0.01**; this is not necessarily an additional invoice
+charge because included credits may cover it. Legacy billing may display
+premium requests instead. Usage with a custom provider may be unavailable.
 
 The tool reads local session `events.jsonl` usage records and writes only
 accounting metadata to `prompt-cost\state` under Copilot home. It does not copy
 prompt text or send data to a separate service. The event format is
 version-specific, not a guaranteed public API; usage attribution can be
-partial, especially for unlinked background or subagent work. Transcripts over
-64 MiB are reported as unavailable. Footer refresh rereads the transcript
-every three seconds.
+partial, especially for unlinked background or subagent work. Figures are
+informational, not an authoritative billing statement. Missing model or cost
+data may be shown as unavailable. Transcripts over 64 MiB are reported as
+unavailable. Footer refresh rereads the transcript every three seconds.
 
 ## Troubleshooting
 
