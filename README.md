@@ -55,7 +55,7 @@ npm pack
 ```
 
 `npm pack` builds and creates a `.tgz` containing only the compiled program,
-package metadata, and this README. Transfer the tarball through an approved
+license, package metadata, and this README. Transfer the tarball through an approved
 channel; do not copy another user's settings or session state.
 
 On the target machine, replace `<path-to-tarball>` with the transferred file:

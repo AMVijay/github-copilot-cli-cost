@@ -25,7 +25,7 @@ test('packed npm executable installs, renders, and uninstalls in an isolated hom
     npm, 'pack', '--json', '--pack-destination', temp, '--offline',
   ], { cwd: root, encoding: 'utf8' }));
   assert.deepEqual(packed[0].files.map(file => file.path).sort(), [
-    'README.md', 'github-copilot-cli-cost.mjs', 'package.json',
+    'LICENSE', 'README.md', 'github-copilot-cli-cost.mjs', 'package.json',
   ]);
   const tarball = path.join(temp, packed[0].filename);
   execFileSync(process.execPath, [
